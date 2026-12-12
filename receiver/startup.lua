@@ -26,13 +26,9 @@ local function MAIN()
 
     modem.transmit(sd.channel - 1, 0, {sd.auth - 1, event})
 
-    local a
-    local b = fv.get("session_details", "channel")
     while true do
 
-        a = fv.get("session_details", "channel")
-        if a ~= b then os.reboot() end
-        b = a
+        if sd.channel ~= fv.get("session_details", "channel") then os.reboot() end
         sleep(0)
     end
 end
