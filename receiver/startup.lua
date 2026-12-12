@@ -1,7 +1,7 @@
 local fv = require("filevars")
 local modem = peripheral.wrap("back")
 
-local sd = fv.get("session_details")
+local sd = fv.get("session_details") or {channel = 1, auth = 0, input_events = {}}
 
 modem.open(sd.channel)
 
@@ -24,7 +24,7 @@ end
 
 local function MAIN()
 
-    modem.transmit(sd.channel - 1, 0, {sd.auth - 1, event})
+    modem.transmit(sd.channel - 1, 0, {sd.auth - 1, nil})
 
     while true do
 
