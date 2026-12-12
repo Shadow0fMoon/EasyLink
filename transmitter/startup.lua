@@ -1,7 +1,15 @@
 local fv = require("filevars")
 
 local d = peripheral.find("drive")
-local modem = peripheral.find("modem")
+local modems = {peripheral.find("modem")}
+for i, v in ipairs(modems) do
+
+    if v.isWireless() then
+
+        local modem = v
+        break
+    end
+end
 
 local FILE = "pocket_program.lua"
 
