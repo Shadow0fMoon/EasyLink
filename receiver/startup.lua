@@ -1,5 +1,15 @@
 local fv = require("filevars")
-local modem = peripheral.wrap("back")
+local modems = {peripheral.find("modem")}
+for i, v in ipairs(modems) do
+
+    if v.isWireless() then
+
+        local modem = v
+        break
+    end
+end
+
+if modem == nil then error("No wireless modem was found") end
 
 local sd = fv.get("session_details") or {channel = 1, auth = 0, input_events = {}}
 
